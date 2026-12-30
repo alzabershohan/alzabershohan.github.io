@@ -121,7 +121,8 @@ Why: nothing is installed on this machine (no Node, no Python), GitHub Pages ser
 │                               (no nav.js and no clock.js — see D5 and §11)
 ├── assets/img/                 Only real photographs. Empty until you supply them
 ├── assets/cv/al-zaber-shohan-cv.pdf
-├── favicon.svg
+├── favicon.png                Tab icon (face crop)
+├── apple-touch-icon.png       iOS home screen icon
 ├── sitemap.xml                 Hand-written, 5 URLs
 ├── robots.txt
 ├── .nojekyll                   Stops Pages running Jekyll over the CSS
@@ -205,7 +206,7 @@ that no nav link is dead and the whole thing is reviewable in one pass.
 | Vibe (6 sections) | drafted from `instructions.txt` — needs Zaber's own reasons |
 | About | written; CV sentence until the PDF exists |
 | Contact | written; copy button reads the address from the mailto link |
-| `favicon.svg`, `.nojekyll`, `robots.txt`, `sitemap.xml`, `docs/ARCHITECTURE.md` | written |
+| `favicon.png`, `apple-touch-icon.png`, `.nojekyll`, `robots.txt`, `sitemap.xml`, `docs/ARCHITECTURE.md` | written |
 | Old single-file `index.html` | replaced (recoverable at `2f2538e`) |
 
 Still open, in the order the plan asks for them:
@@ -229,3 +230,6 @@ Still open, in the order the plan asks for them:
   right at 15rem, stacked above the name at 9.5rem below 34rem.
 - The 2277×2830 / 607 KB original became a 720×720 square / 52 KB crop via
   `tools/resize-photo.ps1`. The original is kept as `assets/profile-source.jpg`.
+- The tab and home-screen icons are the face crop now (`favicon.png`,
+  `apple-touch-icon.png`, both from `tools/make-favicon.ps1`), replacing the AZ
+  monogram SVG.

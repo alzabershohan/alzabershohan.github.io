@@ -63,8 +63,10 @@ this machine — so classic scripts keep `file://` preview working.
 ├── assets/profile-source.jpg      The untouched original from the phone, 2277x2830
 ├── assets/cv/                     (create when the CV PDF exists)
 │
-├── favicon.svg                    AZ monogram
-├── tools/resize-photo.ps1         How profile.jpg is made, so it is reproducible
+├── favicon.png                    64x64 tab icon: a tight crop of the face
+├── apple-touch-icon.png           180x180 for the iOS home screen
+├── tools/resize-photo.ps1         How the avatar is made, so it is reproducible
+├── tools/make-favicon.ps1         How the two icons are made
 ├── sitemap.xml                    Hand-kept list of the five URLs
 ├── robots.txt                     Everything public, points at the sitemap
 ├── .nojekyll                      Stops Pages running Jekyll over the CSS
@@ -93,6 +95,7 @@ Moving `base.css` after `components.css` would break the design.
 | Add a project | `work/index.html` — copy one `<article class="entry">` | Add a matching entry on `index.html` only if it is one of the two or three best |
 | Add a film | `vibe/index.html`, section `#films` | Title, year, and a reason only if you have a real one |
 | Add a page | Copy a folder (`about/` is the simplest), fix the `../` paths, then add it to the nav in all five pages **and** to `sitemap.xml` | |
+| Replace the site icon | Run `tools/make-favicon.ps1` after changing `assets/profile-source.jpg`; it writes both `favicon.png` and `apple-touch-icon.png` | No circle is drawn: rounded corners waste the frame at 16 px |
 | Replace the profile photo | Put the new original at `assets/profile-source.jpg`, run `tools/resize-photo.ps1`, then fix `width`/`height` in `index.html` and nudge the three crop constants at the top of the script if the face sits elsewhere | Never hand-edit `assets/profile.jpg`; it is generated |
 | Change the theme colours only | `[data-theme="dark"]` block at the bottom of `tokens.css` | |
 
@@ -103,7 +106,7 @@ Moving `base.css` after `components.css` would break the design.
 The plan calls for `/work/<slug>/` pages. When you write the first one:
 
 1. `mkdir work/synapse`, then copy `work/index.html` into it as a starting point.
-2. Paths need one more `../` — `../../assets/css/...`, `../../favicon.svg`, and
+2. Paths need one more `../` — `../../assets/css/...`, `../../favicon.png`, and
    the nav becomes `../../work/index.html`, `../../vibe/index.html`, and so on.
    The brand link goes to `../../index.html`.
 3. Fix the `<head>`: its own `<title>`, description, canonical URL and `og:url`.
@@ -153,7 +156,7 @@ The plan calls for `/work/<slug>/` pages. When you write the first one:
 |---|---|---|
 | Page weight, Home | under 110 KB | **83 KB measured**: 30.6 KB HTML+CSS+JS, 52 KB for the one photograph |
 | Page weight, other pages | under 40 KB | 29 KB, no images |
-| Requests | under 10 | **9**: one HTML, six stylesheets, one script, one favicon (+1 image on Home) |
+| Requests | under 10 | **9**: one HTML, six stylesheets, one script, one icon (+1 image on Home) |
 | Third-party requests | 0 | 0 |
 | Web fonts | 0 | 0 |
 | Images | hand-optimised, sized to display | one photo, 720x720 square at quality 82. Full resolution is not served |
