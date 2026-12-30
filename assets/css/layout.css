@@ -1,0 +1,79 @@
+/* =========================================================================
+   FILE     assets/css/layout.css
+   WHY      Where things sit on the page: width, vertical rhythm, and the
+            site header/footer shell that every page shares.
+            It does not decide what anything looks like inside.
+   LOADED   third, after tokens.css and base.css, on every page.
+   EDIT     when the page feels too wide, too tight, or the header/footer
+            needs a change on all pages at once.
+   NOTE     The header and footer markup is repeated in each HTML file
+            (no build step). To change a link, change it in all five pages:
+            index.html, work/, vibe/, about/, contact/
+   ========================================================================= */
+
+/* --- Page width --------------------------------------------------------- */
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Every page's main column. The top gap is deliberately smaller than the
+   bottom one: the eye needs less room under the header than at the end. */
+.page { padding-block: var(--s6) var(--s9); }
+
+/* Vertical rhythm between the blocks of a page, declared once. */
+.page > * + * { margin-top: var(--s7); }
+
+/* --- Header -------------------------------------------------------------
+   Sticky, one hairline underneath, no shadow. Wraps on narrow screens so
+   the nav becomes a second row instead of hiding behind a menu button.  */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  min-height: 3.5rem;
+  padding-block: var(--s2);
+}
+
+/* Narrow screens: the nav drops to its own row instead of collapsing into a
+   menu button. Four short links do not need a menu, and this keeps the site
+   working without JavaScript. */
+@media (max-width: 34rem) {
+  .bar > .nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* --- Footer ------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--s6);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3) var(--s6);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+}
+.footer-links a { text-decoration: none; color: var(--ink-2); }
+.footer-links a:hover { color: var(--accent); }

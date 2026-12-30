@@ -1,0 +1,5 @@
+# robots.txt — every page is public and worth indexing.
+User-agent: *
+Allow: /
+
+Sitemap: https://alzabershohan.github.io/sitemap.xml

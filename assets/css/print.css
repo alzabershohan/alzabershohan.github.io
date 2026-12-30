@@ -1,0 +1,43 @@
+/* =========================================================================
+   FILE     assets/css/print.css
+   WHY      One job: if someone prints a page (a case study, the About page,
+            a CV link), it should come out as clean black text on white with
+            the real URLs visible, not as a screenshot of a dark website.
+   LOADED   every page, with media="print" so it costs nothing on screen.
+   EDIT     rarely. Only when printing something produces a broken page.
+   ========================================================================= */
+
+@media print {
+  /* Interface furniture is noise on paper. */
+  .site-header,
+  .site-footer,
+  .skip,
+  .btn,
+  .theme-btn,
+  .copy-note { display: none !important; }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  /* Flatten the layout: no page shell, no fixed measures. */
+  .shell,
+  .prose,
+  .lede,
+  .page-intro { max-width: none; padding-inline: 0; }
+  .page { padding-block: 0; }
+
+  a { color: #000; text-decoration: none; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #444;
+  }
+
+  /* Do not split an entry across two sheets. */
+  .entry, .timeline li, .films li { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}

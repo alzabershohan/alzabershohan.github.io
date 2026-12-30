@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- =========================================================================
+     PAGE: contact/index.html
+     JOB:  one thing — get someone from "I like this work" to "email sent".
+           Also the only page that loads copy-email.js.
+     NOTE: no form, on purpose. A static site cannot receive one without a
+           third party, and email already works.
+     ========================================================================= -->
+
+<title>Contact — Al Zaber Shohan</title>
+<meta name="description" content="Email Al Zaber Shohan about an internship, a freelance backend job, or anything Linux and ThinkPad related. Based in Dhaka, Bangladesh.">
+<link rel="canonical" href="https://alzabershohan.github.io/contact/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Al Zaber Shohan">
+<meta property="og:description" content="Open to internships and small freelance backend work. Dhaka, Bangladesh.">
+<meta property="og:url" content="https://alzabershohan.github.io/contact/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+
+<script src="../assets/js/theme.js"></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../index.html" aria-label="Al Zaber Shohan, home">
+      <span class="brand-mark" aria-hidden="true">AZ</span>
+      <span class="brand-name">Al Zaber Shohan</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="../work/index.html">Work</a></li>
+        <li><a href="../vibe/index.html">Vibe</a></li>
+        <li><a href="../about/index.html">About</a></li>
+        <li><a href="index.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">Dark</button>
+  </div>
+</header>
+
+<main id="main" class="shell page" tabindex="-1">
+
+  <div>
+    <p class="label">Contact</p>
+    <h1>Get in touch</h1>
+    <p class="page-intro">
+      Email is the fastest route. I read everything and answer within a day or two,
+      Bangladesh time (UTC+6).
+    </p>
+    <p class="status">
+      <span class="dot" aria-hidden="true"></span>
+      Available for an internship or one small project
+    </p>
+  </div>
+
+  <!-- WHAT I AM OPEN TO — the "little store" part: say plainly what is for
+       sale, so nobody has to guess. -->
+  <section aria-labelledby="open-title">
+    <div class="section-head">
+      <h2 id="open-title">What I am open to</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>An internship.</strong> Backend, platform, or anything close to the Linux side of things.</li>
+        <li><strong>A small freelance job.</strong> A service, an API, a schema that needs tidying, or a server set up properly.</li>
+        <li><strong>A question.</strong> ThinkPads, keyboards, distributions, films. I answer those too.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- THE ADDRESS — the one block on the site that is deliberately loud. -->
+  <section aria-labelledby="email-title">
+    <div class="section-head">
+      <h2 id="email-title">Email</h2>
+    </div>
+    <div class="contact-block">
+      <div class="email-row">
+        <a class="email" href="mailto:alzabershohan@gmail.com" data-contact-email>alzabershohan@gmail.com</a>
+        <button class="btn btn--quiet" type="button" data-copy-email>Copy email</button>
+      </div>
+      <!-- role="status" already means "polite live region", so it is not
+           repeated here. copy-email.js writes into it. -->
+      <p class="copy-note" role="status" data-copy-status></p>
+    </div>
+  </section>
+
+  <!-- ELSEWHERE -->
+  <section aria-labelledby="elsewhere-title">
+    <div class="section-head">
+      <h2 id="elsewhere-title">Elsewhere</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Code and write-ups are on
+        <a href="https://github.com/alzabershohan" rel="me noopener">GitHub</a>.
+        <!-- ADD when it exists: LinkedIn, a resume PDF, a shop. Every link here
+             must go somewhere real; a dead link costs more than a missing one. -->
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <ul class="footer-links">
+      <li><a href="mailto:alzabershohan@gmail.com">alzabershohan@gmail.com</a></li>
+      <li><a href="https://github.com/alzabershohan" rel="me noopener">GitHub</a></li>
+      <li><a href="index.html">Contact</a></li>
+    </ul>
+    <p class="label">&copy; 2026 Al Zaber Shohan &middot; Dhaka, Bangladesh</p>
+  </div>
+</footer>
+
+<!-- Loaded only here. Deferred: the page works before it arrives, and works
+     entirely without it. See the file header. -->
+<script src="../assets/js/copy-email.js" defer></script>
+</body>
+</html>

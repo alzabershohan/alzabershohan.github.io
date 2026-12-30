@@ -1,0 +1,282 @@
+/* =========================================================================
+   FILE     assets/css/components.css
+   WHY      Small, reusable pieces that appear on more than one page:
+            buttons, the availability dot, list entries, tags, key/value
+            lists, film rows, the copy button. One rule block per component.
+   LOADED   fourth, after layout.css, on every page.
+   EDIT     when a specific component needs fixing everywhere it is used.
+   ========================================================================= */
+
+/* --- Skip link: first thing a keyboard user meets ---------------------- */
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 20;
+  padding: var(--s2) var(--s3);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  transition: top var(--ease);
+}
+.skip:focus { top: var(--s2); }
+
+/* --- Brand mark in the header ------------------------------------------ */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  text-decoration: none;
+  margin-right: auto;
+  min-width: 0;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+}
+.brand-name {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Primary nav: monospace, uppercase, no underline until current ----- */
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+}
+.nav a {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-2);
+}
+.nav a:hover { color: var(--accent); }
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.35em;
+}
+
+/* --- Theme toggle ------------------------------------------------------ */
+.theme-btn {
+  flex: none;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+}
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* --- Buttons ----------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn--quiet { border-color: var(--rule); color: var(--ink-2); }
+.btn--quiet:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+
+/* --- Availability line: dot + status ----------------------------------- */
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.dot {
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* --- Section head: title on the left, aside on the right, one rule ----- */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s1) var(--s4);
+  padding-bottom: var(--s2);
+  margin-bottom: var(--s4);
+  border-bottom: 1px solid var(--rule);
+}
+.section-head a { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.06em; text-decoration: none; color: var(--ink-3); }
+.section-head a:hover { color: var(--accent); }
+
+/* --- Entries: the project list used on Home and Work ------------------- */
+.entries { border-top: 1px solid var(--rule); }
+.entry { padding-block: var(--s5); border-bottom: 1px solid var(--rule); }
+.entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+}
+.entry-head h3 a { text-decoration: none; }
+.entry-head h3 a:hover { color: var(--accent); }
+.entry p {
+  margin-top: var(--s2);
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+.entry .entry-links { margin-top: var(--s3); font-family: var(--mono); font-size: var(--fs-xs); }
+.entry .entry-links a { text-decoration: none; }
+.entry .entry-links a:hover { color: var(--accent); }
+
+/* --- Tags: stack and topic labels -------------------------------------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+  margin-top: var(--s3);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.tags span {
+  padding: 0 var(--s2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+/* --- Key/value list: facts about me, the "currently" strip ------------- */
+.kv {
+  display: grid;
+  gap: var(--s3) var(--s5);
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 32rem) {
+  .kv { grid-template-columns: 8rem 1fr; }
+}
+.kv dt {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 0.2rem;
+}
+.kv dd { max-width: var(--measure); }
+
+/* --- Timeline: education and history ---------------------------------- */
+.timeline li {
+  display: grid;
+  gap: var(--s1) var(--s4);
+  padding-block: var(--s4);
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 34rem) {
+  .timeline li { grid-template-columns: 8rem 1fr; }
+}
+.timeline .when {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  padding-top: 0.2rem;
+}
+.timeline .what p { margin-top: var(--s1); color: var(--ink-2); max-width: var(--measure); }
+
+/* --- Film rows: title, year, optional reason -------------------------- */
+.films { display: grid; gap: var(--s5); }
+@media (min-width: 40rem) { .films { grid-template-columns: 1fr 1fr; } }
+.films h3 { margin-bottom: var(--s2); }
+.films li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  padding-block: var(--s2);
+  border-bottom: 1px dotted var(--rule);
+}
+.films li:last-child { border-bottom: 0; }
+.film-year {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+.film-why {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+/* --- Email row and copy button ---------------------------------------- */
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.email {
+  font-family: var(--mono);
+  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.2rem);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+.copy-note {
+  min-height: 1.6em;
+  margin-top: var(--s2);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+/* --- Callout: a pulled-out paragraph --------------------------------- */
+.callout {
+  max-width: var(--measure);
+  margin-top: var(--s5);
+  padding: var(--s4) var(--s5);
+  background: var(--paper-2);
+  border-left: 2px solid var(--accent);
+}
+.callout p { margin: 0; color: var(--ink-2); }

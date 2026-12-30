@@ -1,0 +1,78 @@
+/* =========================================================================
+   FILE     assets/css/tokens.css
+   WHY      The single source of truth for colour, type, space and rhythm.
+            This file draws nothing. It only declares values, so changing a
+            colour or a step here changes it everywhere on the site.
+   LOADED   first, in the <head> of every page, before the other four.
+   EDIT     when a colour, size, measure or speed feels wrong on any page.
+   ========================================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* --- Colour -----------------------------------------------------------
+     Paper, printer's ink, one accent. Contrast on --paper:
+     --ink 15.6:1   --ink-2 7.4:1   --ink-3 5.2:1   --accent 7:1
+     All above the WCAG AA floor of 4.5:1 for body text.                  */
+  --paper:      #f6f4ee;
+  --paper-2:    #efebe1;   /* raised surface: callouts, table heads, code  */
+  --ink:        #1b1a16;   /* body copy and headings                      */
+  --ink-2:      #57534a;   /* secondary paragraphs                        */
+  --ink-3:      #6f6a5d;   /* labels, years, captions                     */
+  --rule:       #dcd6c7;   /* hairlines and borders — structure, not boxes*/
+  --accent:     #8a3a24;   /* links, marks. The one loud colour on the site*/
+  --on-accent:  #fdfbf6;
+
+  /* --- Type -------------------------------------------------------------
+     Two families, no downloads. Serif carries the words; monospace is for
+     labels and metadata, which is the nod to terminals and ThinkPads.   */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+           "Hoefler Text", Georgia, serif;
+  --mono:  ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+           "Liberation Mono", monospace;
+
+  --fs-body: clamp(1rem, 0.98rem + 0.12vw, 1.06rem);
+  --fs-sm:   0.875rem;
+  --fs-xs:   0.72rem;
+  --lh-body: 1.62;
+  --measure: 34rem;        /* reading column, roughly 68 characters         */
+
+  /* --- Space ------------------------------------------------------------
+     4px-based steps. Every gap and vertical rhythm uses one of these, so
+     spacing stays consistent instead of being eyeballed per component.   */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+
+  /* --- Layout ----------------------------------------------------------- */
+  --shell:  58rem;                          /* header and footer band     */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);    /* page edge, grows with width*/
+
+  /* --- Detail ------------------------------------------------------------ */
+  --radius: 8px;    /* corners: soft, but not pill-shaped. Every box on the
+                       site reads this, so one change rounds all of them      */
+  --ease: 160ms ease;
+}
+
+/* --- Dark theme ----------------------------------------------------------
+   Same relationships, inverted values. Switched by assets/js/theme.js
+   setting data-theme="dark" on <html>. Without JS the site stays light,
+   which is the safe default.                                             */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper:     #14130f;
+  --paper-2:   #1c1a15;
+  --ink:       #ece7db;
+  --ink-2:     #bab3a3;
+  --ink-3:     #918a7b;
+  --rule:      #2e2b24;
+  --accent:    #e3a08b;
+  --on-accent: #1b1410;
+}

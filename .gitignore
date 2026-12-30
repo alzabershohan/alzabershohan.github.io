@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# Kept out of the published repository on purpose.
+#
+# instructions.txt is the personal brief this site was written from. It is a
+# draft with rough wording, and it is not part of the site. Delete this line if
+# you ever want it tracked — nothing else depends on it.
+instructions.txt
+
+# Windows and macOS noise
+Thumbs.db
+desktop.ini
+.DS_Store

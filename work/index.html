@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- =========================================================================
+     PAGE: work/index.html
+     JOB:  the catalogue. Every project in one scannable list, with the honest
+           one-line answer to "what did you actually do on it".
+     RULE: only write up a project once it does something real.
+     ========================================================================= -->
+
+<title>Work — Al Zaber Shohan</title>
+<meta name="description" content="Projects by Al Zaber Shohan: Synapse, a team-built payment switch, and the Problem Analysis Journal, a competitive programming record.">
+<link rel="canonical" href="https://alzabershohan.github.io/work/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work — Al Zaber Shohan">
+<meta property="og:description" content="A payment switch in Java, and a competitive programming journal.">
+<meta property="og:url" content="https://alzabershohan.github.io/work/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+
+<script src="../assets/js/theme.js"></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SITE HEADER — the same block on every page, with a ../ prefix inside
+     folders. The current page carries aria-current="page". -->
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../index.html" aria-label="Al Zaber Shohan, home">
+      <span class="brand-mark" aria-hidden="true">AZ</span>
+      <span class="brand-name">Al Zaber Shohan</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="../vibe/index.html">Vibe</a></li>
+        <li><a href="../about/index.html">About</a></li>
+        <li><a href="../contact/index.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">Dark</button>
+  </div>
+</header>
+
+<main id="main" class="shell page" tabindex="-1">
+
+  <div>
+    <p class="label">Catalogue</p>
+    <h1>Work</h1>
+    <p class="page-intro">
+      Things I have built that are worth showing. Each entry says what it is, and
+      which part of it was mine — that second part is usually the useful one.
+    </p>
+  </div>
+
+  <div class="entries">
+
+    <!-- PROJECT 1: Synapse -->
+    <article class="entry">
+      <div class="entry-head">
+        <h2><a href="https://github.com/alzabershohan/synapse">Synapse</a></h2>
+        <span class="label">Team project &middot; backend</span>
+      </div>
+      <p>
+        A payment switch. Banks send money to each other using addresses shaped like
+        name@bank; the switch routes the transfer and, if the credit fails on the
+        receiving side, reverses the debit so nothing is lost in the middle.
+      </p>
+      <p>
+        My part was the bank service: accounts, payments, the ledger, contacts and
+        notifications, with the failure paths treated as part of the feature rather
+        than as an afterthought.
+      </p>
+      <ul class="tags">
+        <li><span>Java</span></li>
+        <li><span>Spring Boot</span></li>
+        <li><span>PostgreSQL</span></li>
+        <li><span>REST</span></li>
+      </ul>
+      <p class="entry-links">
+        <a href="https://github.com/alzabershohan/synapse">Repository &rarr;</a>
+      </p>
+    </article>
+
+    <!-- PROJECT 2: Problem Analysis Journal -->
+    <article class="entry">
+      <div class="entry-head">
+        <h2><a href="https://github.com/alzabershohan/problem_analysis">Problem Analysis Journal</a></h2>
+        <span class="label">Personal &middot; writing</span>
+      </div>
+      <p>
+        A record of the problems I fail to solve elegantly. Each entry keeps the key
+        insight, the signal I should have noticed earlier, the dead ends, and a
+        plain-words explanation of the final approach.
+      </p>
+      <p>
+        It also holds Blackbox, my routine for taking a problem apart before writing
+        any code. The point is not the archive; it is that the same pattern is not
+        learned twice.
+      </p>
+      <ul class="tags">
+        <li><span>Competitive programming</span></li>
+        <li><span>Algorithms</span></li>
+        <li><span>Technical writing</span></li>
+      </ul>
+      <p class="entry-links">
+        <a href="https://github.com/alzabershohan/problem_analysis">Repository &rarr;</a>
+      </p>
+    </article>
+
+    <!-- ADD A PROJECT: copy one <article class="entry"> block. For a written
+         case study instead of a repo link, create work/<slug>/index.html and
+         point the h2 at it. Keep the order: strongest first. -->
+
+  </div>
+
+  <p class="page-intro">
+    A project appears here once it does something real. The rest is on
+    <a href="https://github.com/alzabershohan">GitHub</a>.
+  </p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <ul class="footer-links">
+      <li><a href="mailto:alzabershohan@gmail.com">alzabershohan@gmail.com</a></li>
+      <li><a href="https://github.com/alzabershohan" rel="me noopener">GitHub</a></li>
+      <li><a href="../contact/index.html">Contact</a></li>
+    </ul>
+    <p class="label">&copy; 2026 Al Zaber Shohan &middot; Dhaka, Bangladesh</p>
+  </div>
+</footer>
+</body>
+</html>
