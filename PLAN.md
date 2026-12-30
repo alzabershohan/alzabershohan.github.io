@@ -230,6 +230,6 @@ Still open, in the order the plan asks for them:
   right at 15rem, stacked above the name at 9.5rem below 34rem.
 - The 2277×2830 / 607 KB original became a 720×720 square / 52 KB crop via
   `tools/resize-photo.ps1`. The original is kept as `assets/profile-source.jpg`.
-- The tab and home-screen icons are the face crop now (`favicon.png`,
-  `apple-touch-icon.png`, both from `tools/make-favicon.ps1`), replacing the AZ
-  monogram SVG.
+- The tab and home-screen icons are the whole photograph scaled down (`favicon.png`,
+  `apple-touch-icon.png`, both from `tools/make-favicon.ps1`, fitted rather than
+  cropped), replacing the AZ monogram SVG.

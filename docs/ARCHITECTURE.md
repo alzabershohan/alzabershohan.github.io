@@ -63,7 +63,7 @@ this machine — so classic scripts keep `file://` preview working.
 ├── assets/profile-source.jpg      The untouched original from the phone, 2277x2830
 ├── assets/cv/                     (create when the CV PDF exists)
 │
-├── favicon.png                    64x64 tab icon: a tight crop of the face
+├── favicon.png                    64x64 tab icon: the whole photo, scaled down
 ├── apple-touch-icon.png           180x180 for the iOS home screen
 ├── tools/resize-photo.ps1         How the avatar is made, so it is reproducible
 ├── tools/make-favicon.ps1         How the two icons are made
@@ -95,7 +95,7 @@ Moving `base.css` after `components.css` would break the design.
 | Add a project | `work/index.html` — copy one `<article class="entry">` | Add a matching entry on `index.html` only if it is one of the two or three best |
 | Add a film | `vibe/index.html`, section `#films` | Title, year, and a reason only if you have a real one |
 | Add a page | Copy a folder (`about/` is the simplest), fix the `../` paths, then add it to the nav in all five pages **and** to `sitemap.xml` | |
-| Replace the site icon | Run `tools/make-favicon.ps1` after changing `assets/profile-source.jpg`; it writes both `favicon.png` and `apple-touch-icon.png` | No circle is drawn: rounded corners waste the frame at 16 px |
+| Replace the site icon | Run `tools/make-favicon.ps1` after changing `assets/profile-source.jpg`; it writes both `favicon.png` and `apple-touch-icon.png` | The whole photo is fitted, not cropped: paper bars fill the sides so nothing is lost |
 | Replace the profile photo | Put the new original at `assets/profile-source.jpg`, run `tools/resize-photo.ps1`, then fix `width`/`height` in `index.html` and nudge the three crop constants at the top of the script if the face sits elsewhere | Never hand-edit `assets/profile.jpg`; it is generated |
 | Change the theme colours only | `[data-theme="dark"]` block at the bottom of `tokens.css` | |
 
